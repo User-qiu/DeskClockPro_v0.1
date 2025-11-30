@@ -1,32 +1,41 @@
 #include "sys.h"
 #include "delay.h"
 #include "usart.h"
+#include "Timer.h"
+
 #include "FreeRTOS.h"
 #include "task.h"
 
+#include "lvgl.h"
+#include "lv_port_disp_template.h"
+#include "lv_port_indev_template.h"
+#include "lv_demo_widgets.h"
 
 #include "lcd.h"
 #include "my_gui.h"
 
 
-//任务优先级
-#define START_TASK_PRIO		1
-//任务堆栈大小	
-#define START_STK_SIZE 		128  
-//任务句柄
-TaskHandle_t StartTask_Handler;
-//任务函数
-void start_task(void *pvParameters);
+/*初始任务*/
+#define START_TASK_PRIO		1                   //任务优先级
+#define START_STK_SIZE 		128                 //任务堆栈大小
+TaskHandle_t StartTask_Handler;                 //任务句柄
+void start_task(void *pvParameters);            //任务函数
 
-//任务优先级
-#define LED0_TASK_PRIO		2
-//任务堆栈大小	
-#define LED0_STK_SIZE 		50  
-//任务句柄
-TaskHandle_t LED0Task_Handler;
-//任务函数
-void led0_task(void *pvParameters);
+/*PC13指示灯*/
+#define LED0_TASK_PRIO		5                   //任务优先级
+#define LED0_STK_SIZE 		50                  //任务堆栈大小	
+TaskHandle_t LED0Task_Handler;                  //任务句柄
+void led0_task(void *pvParameters);             //任务函数
 
+/*处理LVGL事件*/
+#define LGVL_TICK_TASK_PRIO		3               //任务优先级
+#define LGVL_TICK_STK_SIZE 		50              //任务堆栈大小	
+TaskHandle_t LGVL_TICKTask_Handler;             //任务句柄
+void LVGL_Handler_task(void *pvParameters);     //任务函数
+
+
+
+//PC13指示灯初始化函数
 void GPIO_Config(void);
 
 int main(void)
@@ -34,10 +43,21 @@ int main(void)
 	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_4);//设置系统中断优先级分组4
 	delay_init(168);		//初始化延时函数
 
+    //PC13指示灯
     GPIO_Config();
-    LCD_Init();
 
-    test1();
+    //LVGL初始化
+	lv_init();
+    lv_port_disp_init();
+	lv_port_indev_init();
+    
+    //TIM4初始化
+    Timer4_Init();
+
+
+	LCD_Clear(0x0f8ddc);
+	lv_demo_widgets();
+
 
 	
 	//创建开始任务
@@ -60,7 +80,16 @@ void start_task(void *pvParameters)
                 (uint16_t       )LED0_STK_SIZE, 
                 (void*          )NULL,				
                 (UBaseType_t    )LED0_TASK_PRIO,	
-                (TaskHandle_t*  )&LED0Task_Handler);    
+                (TaskHandle_t*  )&LED0Task_Handler);
+    
+    //创建LGVL处理任务
+    xTaskCreate((TaskFunction_t )LVGL_Handler_task,     	
+                (const char*    )"LVGL_Handler_task",   	
+                (uint16_t       )LGVL_TICK_STK_SIZE, 
+                (void*          )NULL,				
+                (UBaseType_t    )LGVL_TICK_TASK_PRIO,	
+                (TaskHandle_t*  )&LGVL_TICKTask_Handler);  
+    
     vTaskDelete(StartTask_Handler); //删除开始任务
     taskEXIT_CRITICAL();            //退出临界区
 }
@@ -99,3 +128,23 @@ void GPIO_Config(void)
   GPIO_Init(GPIOC, &GPIO_InitStructure);
 }
 
+
+//LVGL事件处理函数
+void LVGL_Handler_task(void *pvParameters)
+{
+    lv_timer_handler();
+    vTaskDelay(15);
+}
+
+
+//TIM4中断函数，period == 5ms
+void TIM4_IRQHandler()
+{
+	if(TIM_GetITStatus(TIM4, TIM_IT_Update) == SET)
+	{
+		
+        lv_tick_inc(5);
+		
+	}
+	TIM_ClearITPendingBit(TIM4, TIM_IT_Update);//清除中断标志位(更新中断)
+}

@@ -1,0 +1,30 @@
+#include "stm32f4xx.h"                  // Device header
+#include "stm32f4xx_conf.h"				//所有头文件
+
+void Timer4_Init(void)
+{
+    RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM4,ENABLE);
+	
+	TIM_TimeBaseInitTypeDef TIM_TimeBaseStruct;
+	TIM_TimeBaseStruct.TIM_ClockDivision=TIM_CKD_DIV1;		//时钟分频，选择不分频，此参数用于配置滤波器时钟，不影响时基单元功能
+	TIM_TimeBaseStruct.TIM_CounterMode=TIM_CounterMode_Up;	//计数器模式，选择向上计数
+	TIM_TimeBaseStruct.TIM_Period=5000-1;					//计数周期，即ARR的值
+	TIM_TimeBaseStruct.TIM_Prescaler=168-1;				//预分频器，即PSC的值			
+	TIM_TimeBaseStruct.TIM_RepetitionCounter=0x00;			//高级定时器的重复计数器
+	TIM_TimeBaseInit(TIM4,&TIM_TimeBaseStruct);
+	
+	TIM_ClearFlag(TIM4,TIM_FLAG_Update);					//清除定时器更新标志位//让定时器复位后从0开始
+	TIM_ITConfig(TIM4,TIM_IT_Update,ENABLE);				//开启TIM4的更新中断
+	
+	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
+	NVIC_InitTypeDef NVIC_InitStruct;
+	NVIC_InitStruct.NVIC_IRQChannel = TIM4_IRQn;		//选择配置NVIC的TIM4线
+	NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 3;	//指定NVIC线路的抢占优先级为3
+	NVIC_InitStruct.NVIC_IRQChannelSubPriority = 1;			//指定NVIC线路的响应优先级为1
+	NVIC_InitStruct.NVIC_IRQChannelCmd = ENABLE;		//指定NVIC线路使能
+	NVIC_Init(&NVIC_InitStruct);
+	
+	/*TIM使能*/
+	TIM_Cmd(TIM4, ENABLE);			//使能TIM4，定时器开始运行
+}
+
