@@ -1,0 +1,79 @@
+# ------------------------------
+
+# Keil MDK 工程专用忽略规则
+#链接：https://blog.csdn.net/froxy/article/details/146429266
+
+
+#注意：经测试，空格不影响.gitignore使用，且允许行注释，但是不允许行内注释
+# 修改于2025.11.30 0：23
+
+# ------------------------------
+
+
+# --- 个人配置 ---
+*【无需加入到git】*
+DebugConfig/
+*.scvd
+
+
+#加入SourceInsight排除项
+*.si4project/
+
+
+# --- 工程文件与配置 ---
+*.uvoptx 
+*.uvguix.*  
+*.bak 
+*.crf
+*.d  
+
+
+# --- 编译输出文件 ---
+*.o
+*.obj 
+*.axf 
+*.hex 
+*.bin 
+*.map
+*.lst
+*.htm
+*.lnp
+*.sct 
+
+
+# --- 构建目录 ---
+MDK-ARM/ 
+Objects/ 
+Listings/
+
+
+# --- 调试与临时文件 ---
+*.ini 
+*.log 
+*.dbg 
+*.cdb 
+*.tracespec 
+
+
+# --- IDE 自动生成文件 ---
+# *.uvmpw 
+*.dep 
+*.plg 
+*.jlink  
+
+
+# --- 其他临时文件 ---
+*.~*  
+*.tmp 
+build/
+
+
+# ------------------------------
+# 通用忽略规则（补充）
+# ------------------------------
+*.user
+.vscode/ 
+.idea/
+.DS_Store
+Thumbs.db
+
