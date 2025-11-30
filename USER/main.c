@@ -3,15 +3,11 @@
 #include "usart.h"
 #include "FreeRTOS.h"
 #include "task.h"
-/************************************************
- ALIENTEK 探索者STM32F407开发板 FreeRTOS实验2-1
- FreeRTOS移植实验-库函数版本
- 技术支持：www.openedv.com
- 淘宝店铺：http://eboard.taobao.com 
- 关注微信公众平台微信号："正点原子"，免费获取STM32资料。
- 广州市星翼电子科技有限公司  
- 作者：正点原子 @ALIENTEK
-************************************************/
+
+
+#include "lcd.h"
+#include "my_gui.h"
+
 
 //任务优先级
 #define START_TASK_PRIO		1
@@ -39,6 +35,10 @@ int main(void)
 	delay_init(168);		//初始化延时函数
 
     GPIO_Config();
+    LCD_Init();
+
+    test1();
+
 	
 	//创建开始任务
     xTaskCreate((TaskFunction_t )start_task,            //任务函数
@@ -72,11 +72,11 @@ void led0_task(void *pvParameters)
     {
         // PC13输出高电平
         GPIO_SetBits(GPIOC, GPIO_Pin_13);
-        vTaskDelay(1500);
+        vTaskDelay(500);
 
         // PC13输出低电平
         GPIO_ResetBits(GPIOC, GPIO_Pin_13);
-        vTaskDelay(1500);
+        vTaskDelay(500);
     }
 }   
 
