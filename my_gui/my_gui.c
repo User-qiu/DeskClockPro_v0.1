@@ -82,8 +82,10 @@ void my_gui_ShowPicture_2(u16 sx, u16 sy, u16 ex, u16 ey, const uint8_t *pic)
 
 void test1(void)
 {
-    // my_gui_ShowPicture(0,0,240,320,gImage_Pic1);
+	//有存在图片才使用此测试函数
+	#if PIC_SELECT
+	// my_gui_ShowPicture(0,0,240,320,gImage_Pic1);
     my_gui_ShowPicture_2(0,0,240,320,gImage_Pic2);
-
+	#endif
 }
 

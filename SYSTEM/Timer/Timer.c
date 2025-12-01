@@ -19,7 +19,7 @@ void Timer4_Init(void)
 	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
 	NVIC_InitTypeDef NVIC_InitStruct;
 	NVIC_InitStruct.NVIC_IRQChannel = TIM4_IRQn;		//选择配置NVIC的TIM4线
-	NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 3;	//指定NVIC线路的抢占优先级为3
+	NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 2;	//指定NVIC线路的抢占优先级为2
 	NVIC_InitStruct.NVIC_IRQChannelSubPriority = 1;			//指定NVIC线路的响应优先级为1
 	NVIC_InitStruct.NVIC_IRQChannelCmd = ENABLE;		//指定NVIC线路使能
 	NVIC_Init(&NVIC_InitStruct);

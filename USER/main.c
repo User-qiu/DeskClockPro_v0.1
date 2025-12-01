@@ -29,9 +29,15 @@ void led0_task(void *pvParameters);             //任务函数
 
 /*处理LVGL事件*/
 #define LGVL_TICK_TASK_PRIO		3               //任务优先级
-#define LGVL_TICK_STK_SIZE 		50              //任务堆栈大小	
+#define LGVL_TICK_STK_SIZE 		500             //任务堆栈大小【特别注意，此处过小会导致程序卡死】	
 TaskHandle_t LGVL_TICKTask_Handler;             //任务句柄
 void LVGL_Handler_task(void *pvParameters);     //任务函数
+
+/*串口1发送函数*/
+#define Serial_1_TASK_PRIO		3               //任务优先级
+#define Serial_1_STK_SIZE 		50              //任务堆栈大小	
+TaskHandle_t Serial_1_Task_Handler;             //任务句柄
+void Serial_1_task(void *pvParameters);         //任务函数
 
 
 
@@ -54,8 +60,12 @@ int main(void)
     //TIM4初始化
     Timer4_Init();
 
+    //Serial1初始化
+    uart_init(9600);
 
-	LCD_Clear(0x0f8ddc);
+
+
+	LCD_Clear(0x8bda);
 	lv_demo_widgets();
 
 
@@ -88,10 +98,19 @@ void start_task(void *pvParameters)
                 (uint16_t       )LGVL_TICK_STK_SIZE, 
                 (void*          )NULL,				
                 (UBaseType_t    )LGVL_TICK_TASK_PRIO,	
-                (TaskHandle_t*  )&LGVL_TICKTask_Handler);  
+                (TaskHandle_t*  )&LGVL_TICKTask_Handler);
+                
+                
+    //创建串口发送任务
+    xTaskCreate((TaskFunction_t )Serial_1_task,     	
+                (const char*    )"Serial_1_task",   	
+                (uint16_t       )Serial_1_STK_SIZE, 
+                (void*          )NULL,				
+                (UBaseType_t    )Serial_1_TASK_PRIO,	
+                (TaskHandle_t*  )&Serial_1_Task_Handler);
     
-    vTaskDelete(StartTask_Handler); //删除开始任务
-    taskEXIT_CRITICAL();            //退出临界区
+                taskEXIT_CRITICAL();                        //退出临界区
+                vTaskDelete(StartTask_Handler);             //删除开始任务
 }
 
 //LED0任务函数 
@@ -132,8 +151,11 @@ void GPIO_Config(void)
 //LVGL事件处理函数
 void LVGL_Handler_task(void *pvParameters)
 {
-    lv_timer_handler();
-    vTaskDelay(15);
+    while(1)
+    {
+        lv_timer_handler();
+        vTaskDelay(3);
+    }
 }
 
 
@@ -148,3 +170,15 @@ void TIM4_IRQHandler()
 	}
 	TIM_ClearITPendingBit(TIM4, TIM_IT_Update);//清除中断标志位(更新中断)
 }
+
+//串口发送函数
+void Serial_1_task(void *pvParameters)
+{
+    while (1)
+    {
+        printf("testing...\r\n");
+        vTaskDelay(400);
+    }
+    
+}
+
