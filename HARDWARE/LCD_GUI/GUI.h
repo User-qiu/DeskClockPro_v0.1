@@ -77,5 +77,10 @@ void Gui_Drawbmp16(u16 x,u16 y,const unsigned char *p); //显示40*40 QQ图片
 void gui_circle(int xc, int yc,u16 c,int r, int fill);
 void Gui_StrCenter(u16 x, u16 y, u16 fc, u16 bc, u8 *str,u8 size,u8 mode);
 void LCD_DrawFillRectangle(u16 x1, u16 y1, u16 x2, u16 y2);
+
+void Gui_Show_bmpPicture(u16 sx, u16 sy, u16 ex, u16 ey, const uint8_t *pic);
+void Gui_Show_bmpPicture_2(u16 sx, u16 sy, u16 ex, u16 ey, const uint8_t *pic);
+
+
 #endif
 

@@ -13,6 +13,7 @@
 
 #include "lcd.h"
 #include "my_gui.h"
+#include "App.h"
 
 
 /*初始任务*/
@@ -66,7 +67,9 @@ int main(void)
 
 
 	LCD_Clear(0x8bda);
-	lv_demo_widgets();
+	//lv_demo_widgets();
+    // test2();
+
 
 
 	

@@ -3,9 +3,9 @@
 
 #include "sys.h"
 
-void my_gui_ShowPicture_2(u16 sx, u16 sy, u16 ex, u16 ey, const uint8_t *pic);
 
 void test1(void);
+void test2(void);
 
 #endif
 
