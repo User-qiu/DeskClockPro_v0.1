@@ -339,7 +339,7 @@
               <MiscControls>--no-multibyte-chars</MiscControls>
               <Define>STM32F40_41xxx,USE_STDPERIPH_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>..\CORE;..\SYSTEM\delay;..\SYSTEM\sys;..\SYSTEM\usart;..\SYSTEM\Timer;..\USER;..\FWLIB\inc;..\FreeRTOS\include;..\FreeRTOS\portable\RVDS\ARM_CM4F;..\HARDWARE\LCD;..\HARDWARE\LCD_GUI;..\HARDWARE\SPI;..\HARDWARE\TOUCH;..\LVGL\GUI;..\LVGL\GUI\lvgl;..\LVGL\GUI\lvgl\examples\porting;..\LVGL\GUI\lvgl\src;..\LVGL\GUI_APP\demos\widgets;..\my_gui</IncludePath>
+              <IncludePath>..\CORE;..\SYSTEM\delay;..\SYSTEM\sys;..\SYSTEM\usart;..\SYSTEM\Timer;..\USER;..\FWLIB\inc;..\FreeRTOS\include;..\FreeRTOS\portable\RVDS\ARM_CM4F;..\HARDWARE\LCD;..\HARDWARE\LCD_GUI;..\HARDWARE\SPI;..\HARDWARE\TOUCH;..\LVGL\GUI;..\LVGL\GUI\lvgl;..\LVGL\GUI\lvgl\examples\porting;..\LVGL\GUI\lvgl\src;..\LVGL\GUI_APP\demos\widgets;..\my_gui;..\App</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1407,6 +1407,16 @@
               <FileName>lv_demo_widgets.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\LVGL\GUI_APP\demos\widgets\lv_demo_widgets.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>APP</GroupName>
+          <Files>
+            <File>
+              <FileName>App.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\App.c</FilePath>
             </File>
           </Files>
         </Group>

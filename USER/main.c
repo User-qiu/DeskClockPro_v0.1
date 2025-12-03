@@ -23,7 +23,7 @@ TaskHandle_t StartTask_Handler;                 //任务句柄
 void start_task(void *pvParameters);            //任务函数
 
 /*PC13指示灯*/
-#define LED0_TASK_PRIO		5                   //任务优先级
+#define LED0_TASK_PRIO		1                   //任务优先级
 #define LED0_STK_SIZE 		50                  //任务堆栈大小	
 TaskHandle_t LED0Task_Handler;                  //任务句柄
 void led0_task(void *pvParameters);             //任务函数
@@ -35,7 +35,7 @@ TaskHandle_t LGVL_TICKTask_Handler;             //任务句柄
 void LVGL_Handler_task(void *pvParameters);     //任务函数
 
 /*串口1发送函数*/
-#define Serial_1_TASK_PRIO		3               //任务优先级
+#define Serial_1_TASK_PRIO		1               //任务优先级
 #define Serial_1_STK_SIZE 		50              //任务堆栈大小	
 TaskHandle_t Serial_1_Task_Handler;             //任务句柄
 void Serial_1_task(void *pvParameters);         //任务函数
@@ -67,7 +67,7 @@ int main(void)
 
 
 	LCD_Clear(0x8bda);
-	//lv_demo_widgets();
+	lv_demo_widgets();
     // test2();
 
 
@@ -121,13 +121,13 @@ void led0_task(void *pvParameters)
 {
     while(1)
     {
-        // PC13输出高电平
-        GPIO_SetBits(GPIOC, GPIO_Pin_13);
-        vTaskDelay(500);
+        // // PC13输出高电平
+        // GPIO_SetBits(GPIOC, GPIO_Pin_13);
+        vTaskDelay(1000);
 
-        // PC13输出低电平
-        GPIO_ResetBits(GPIOC, GPIO_Pin_13);
-        vTaskDelay(500);
+        // // PC13输出低电平
+        // GPIO_ResetBits(GPIOC, GPIO_Pin_13);
+        // vTaskDelay(500);
     }
 }   
 
@@ -148,6 +148,9 @@ void GPIO_Config(void)
   
   // 3. 初始化GPIO
   GPIO_Init(GPIOC, &GPIO_InitStructure);
+
+  //4.初始化关闭指示灯
+  GPIO_WriteBit(GPIOC,GPIO_Pin_13,Bit_SET);
 }
 
 
@@ -179,8 +182,7 @@ void Serial_1_task(void *pvParameters)
 {
     while (1)
     {
-        printf("testing...\r\n");
-        vTaskDelay(400);
+        vTaskDelay(300);
     }
     
 }
