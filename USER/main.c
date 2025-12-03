@@ -58,8 +58,9 @@ int main(void)
     lv_port_disp_init();
 	lv_port_indev_init();
     
-    //TIM4初始化
+    //TIM初始化
     Timer4_Init();
+    Timer2_Init();
 
     //Serial1初始化
     uart_init(9600);

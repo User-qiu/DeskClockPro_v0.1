@@ -83,6 +83,17 @@ static void touchpad_init(void)
 	tp_dev.yfac=(float)(lcddev.height-40)/(521-3685);//得到yfac
 	tp_dev.yoff=(lcddev.height-tp_dev.yfac*(521+3685))/2;//得到yoff 
     /*Your code comes here*/
+
+    //初始化屏幕触摸方向旋转后的x、y系数
+    switch(USE_HORIZONTAL)
+    {
+        case 3: /*处理屏幕翻转270°的触摸屏坐标转换*/  
+        {
+            tp_dev.x_factor = (double)LCD_H / (double)LCD_W;
+            tp_dev.y_factor = (double)LCD_W / (double)LCD_H;
+        }break;
+        default: break;
+    }
 }
 
 /*Will be called by the library to read the touchpad*/
@@ -98,6 +109,23 @@ static void touchpad_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
     } else {
         data->state = LV_INDEV_STATE_REL;
     }
+
+    //处理屏幕触摸方向翻转
+    switch(USE_HORIZONTAL)
+    {
+        case 3: /*处理屏幕翻转270°的触摸屏坐标转换*/  
+        {
+            lv_coord_t temp_x_y = last_x;
+
+            // last_x = (int16_t)((double)(240 - last_y) * ((double)320 / (double)240));
+            // last_y = (int16_t)((double)temp_x_y * ((double)240 / (double)320));
+
+            last_x = (int16_t)((double)(240 - last_y) * tp_dev.x_factor);
+            last_y = (int16_t)((double)temp_x_y * tp_dev.y_factor);
+        }break;
+        default: break;
+    }
+
 
     /*Set the last pressed coordinates*/
     data->point.x = last_x;

@@ -91,6 +91,10 @@ typedef struct
 //touchtype=0的时候,适合左右为X坐标,上下为Y坐标的TP.
 //touchtype=1的时候,适合左右为Y坐标,上下为X坐标的TP.
 	u8 touchtype;
+
+	/*触摸屏方向旋转后的x、y的转移系数*/
+	double x_factor;
+	double y_factor;
 }_m_tp_dev;
 
 extern _m_tp_dev tp_dev;	 	//触屏控制器在touch.c里面定义
