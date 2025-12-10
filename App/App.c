@@ -1,21 +1,16 @@
 #include "delay.h"
-#include "GUI.h"
-
+#include "my_app.h"
 
 #include "FreeRTOS.h"
 #include "task.h"
 
-#include "lvgl.h"
-#include "lv_port_disp_template.h"
-#include "lv_port_indev_template.h"
-#include "lv_demo_widgets.h"
 
-#include "App.h"
-
-
-
+/**
+ * @brief LVGL主功能部分
+ * @attention 对于可能重复名字的函数需要使用static标明作用域
+ */
 void App_Enter(void)
 {
-
+    my_app_home();
 }
 

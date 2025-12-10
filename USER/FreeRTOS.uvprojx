@@ -339,7 +339,7 @@
               <MiscControls>--no-multibyte-chars</MiscControls>
               <Define>STM32F40_41xxx,USE_STDPERIPH_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>..\CORE;..\SYSTEM\delay;..\SYSTEM\sys;..\SYSTEM\usart;..\SYSTEM\Timer;..\USER;..\FWLIB\inc;..\FreeRTOS\include;..\FreeRTOS\portable\RVDS\ARM_CM4F;..\HARDWARE\LCD;..\HARDWARE\LCD_GUI;..\HARDWARE\SPI;..\HARDWARE\TOUCH;..\LVGL\GUI;..\LVGL\GUI\lvgl;..\LVGL\GUI\lvgl\examples\porting;..\LVGL\GUI\lvgl\src;..\LVGL\GUI_APP\demos\widgets;..\my_gui;..\App</IncludePath>
+              <IncludePath>..\CORE;..\SYSTEM\delay;..\SYSTEM\sys;..\SYSTEM\usart;..\SYSTEM\Timer;..\SYSTEM\RTC;..\USER;..\FWLIB\inc;..\FreeRTOS\include;..\FreeRTOS\portable\RVDS\ARM_CM4F;..\HARDWARE\LCD;..\HARDWARE\ESP8266;..\HARDWARE\LCD_GUI;..\HARDWARE\SPI;..\HARDWARE\TOUCH;..\LVGL\GUI;..\LVGL\GUI\lvgl;..\LVGL\GUI\lvgl\examples\porting;..\LVGL\GUI\lvgl\src;..\LVGL\GUI_APP\demos\widgets;..\my_gui;..\App</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -423,6 +423,11 @@
               <FileType>1</FileType>
               <FilePath>..\HARDWARE\TOUCH\touch.c</FilePath>
             </File>
+            <File>
+              <FileName>ESP8266.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\HARDWARE\ESP8266\ESP8266.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -447,6 +452,11 @@
               <FileName>Timer.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\SYSTEM\Timer\Timer.c</FilePath>
+            </File>
+            <File>
+              <FileName>my_RTC.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\SYSTEM\RTC\my_RTC.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -502,6 +512,16 @@
               <FileName>stm32f4xx_tim.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\FWLIB\src\stm32f4xx_tim.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32f4xx_rtc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\FWLIB\src\stm32f4xx_rtc.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32f4xx_pwr.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\FWLIB\src\stm32f4xx_pwr.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1417,6 +1437,26 @@
               <FileName>App.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\App\App.c</FilePath>
+            </File>
+            <File>
+              <FileName>my_app_home.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\my_app_home.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Source</GroupName>
+          <Files>
+            <File>
+              <FileName>setting_icon.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\img\setting_icon.c</FilePath>
+            </File>
+            <File>
+              <FileName>usb_icon.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\img\usb_icon.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -15,6 +15,9 @@
 #include "my_gui.h"
 #include "App.h"
 
+#include "ESP8266.h"
+#include "my_RTC.h"
+
 
 /*初始任务*/
 #define START_TASK_PRIO		1                   //任务优先级
@@ -63,14 +66,33 @@ int main(void)
     Timer2_Init();
 
     //Serial1初始化
-    uart_init(9600);
+    uart_init(115200);
 
+    //ESP8266初始化
+    ESP8266_Init();
+    ESP8266_Function_Init();
 
+    //设置LCD背光初始亮度
+    LCD_intensity_control(50);
 
 	LCD_Clear(0x8bda);
-	lv_demo_widgets();
-    // test2();
 
+    // printf("delay start!\r\n");
+    // delay_ms(10000);
+    RTC_Config();
+    My_Time_Init();
+
+    App_Enter();
+    
+    // RTC_TimeTypeDef myRTC_time;
+    // int i = 5;
+    // while(i--)
+    // {
+    //     RTC_GetTime(RTC_Format_BIN, &myRTC_time);
+    //     printf("RTC读取:  %02u:%02u:%02u\r\n",
+    //            myRTC_time.RTC_Hours, myRTC_time.RTC_Minutes, myRTC_time.RTC_Seconds);
+    //     delay_ms(1000);
+    // }
 
 
 	
@@ -183,7 +205,8 @@ void Serial_1_task(void *pvParameters)
 {
     while (1)
     {
-        vTaskDelay(300);
+        // printf("testing...\r\n");
+        vTaskDelay(900);
     }
     
 }
