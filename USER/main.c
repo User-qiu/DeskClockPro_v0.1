@@ -75,7 +75,7 @@ int main(void)
     //设置LCD背光初始亮度
     LCD_intensity_control(50);
 
-	LCD_Clear(0x8bda);
+	LCD_Clear(0xf319);
 
     // printf("delay start!\r\n");
     // delay_ms(10000);
@@ -144,13 +144,12 @@ void led0_task(void *pvParameters)
 {
     while(1)
     {
-        // // PC13输出高电平
-        // GPIO_SetBits(GPIOC, GPIO_Pin_13);
-        vTaskDelay(1000);
-
-        // // PC13输出低电平
-        // GPIO_ResetBits(GPIOC, GPIO_Pin_13);
-        // vTaskDelay(500);
+        // PC13输出高电平
+        GPIO_SetBits(GPIOC, GPIO_Pin_13);
+        vTaskDelay(500);
+       // PC13输出低电平
+       GPIO_ResetBits(GPIOC, GPIO_Pin_13);
+       vTaskDelay(500);
     }
 }   
 
@@ -203,9 +202,11 @@ void TIM4_IRQHandler()
 //串口发送函数
 void Serial_1_task(void *pvParameters)
 {
+    static uint32_t count = 0;
     while (1)
     {
         // printf("testing...\r\n");
+        printf("tick is %d \r\n",count++);
         vTaskDelay(900);
     }
     
