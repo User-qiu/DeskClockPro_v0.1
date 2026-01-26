@@ -10,6 +10,7 @@
 LV_IMG_DECLARE(usb_icon)
 LV_IMG_DECLARE(setting_icon)
 LV_IMG_DECLARE(pic3_background)
+LV_IMG_DECLARE(wifi_icon)
 
 
 lv_obj_t *background_screen_home;
@@ -23,8 +24,12 @@ static lv_obj_t *label_date;
 
 static lv_obj_t *imgbtn_setting;
 static lv_obj_t *imgbtn_usb;
+static lv_obj_t *imgbtn_wifi;
+
 static lv_obj_t *imgbtn_setting_label;
 static lv_obj_t *imgbtn_usb_label;
+static lv_obj_t *imgbtn_wifi_label;
+
 
 static lv_obj_t *win_setting_close_button;
 static lv_obj_t *win_setting_icon;
@@ -55,13 +60,13 @@ static void event_cb(lv_event_t *e)
     lv_event_code_t code = lv_event_get_code(e);
     if(target == imgbtn_setting)                             //打开设置窗口
     {
-        // printf("setting\n");
+        printf("setting\n");
         lv_obj_clear_flag(win_setting, LV_OBJ_FLAG_HIDDEN);
 
     }
     else if(target == imgbtn_usb)                           //进入usb界面
     {
-        // printf("usb\n");
+        printf("usb\n");
     }
     else if(target == win_setting_close_button)              //关闭设置窗口
     {
@@ -77,14 +82,14 @@ static void event_cb(lv_event_t *e)
             LCD_intensity_control(lv_slider_get_value(slider_setting_LED));
         }
     }
+    else if(target == imgbtn_wifi)
+    {
+        printf("wifi\n");
+    }
 }
 
 void my_app_home(void)
 {
-    
-    //初始化时间
-//    time_init();
-
     background_screen_home = lv_obj_create(lv_scr_act());
     lv_obj_set_size(background_screen_home,320,240);
 
@@ -132,6 +137,20 @@ void my_app_home(void)
     imgbtn_usb_label = lv_label_create(background_screen_home);
     lv_obj_align_to(imgbtn_usb_label,imgbtn_usb,LV_ALIGN_CENTER,0,30);
     lv_label_set_text(imgbtn_usb_label,"usb");
+
+
+    //创建WIFI按键
+    imgbtn_wifi = lv_imgbtn_create(background_screen_home);
+    lv_imgbtn_set_src(imgbtn_wifi,LV_IMGBTN_STATE_RELEASED,NULL, &wifi_icon, NULL);
+    lv_obj_set_size(imgbtn_wifi,32,32);
+    lv_obj_align(imgbtn_wifi,LV_ALIGN_CENTER,20,0);
+    lv_obj_add_event_cb(imgbtn_wifi,event_cb,LV_EVENT_PRESSED,NULL);
+    // lv_obj_set_style_img_recolor(imgbtn_wifi, lv_color_hex(0x007abb),LV_STATE_DEFAULT);
+    // lv_obj_set_style_img_recolor_opa(imgbtn_wifi, 150, LV_STATE_DEFAULT);
+
+    imgbtn_wifi_label = lv_label_create(background_screen_home);
+    lv_obj_align_to(imgbtn_wifi_label,imgbtn_wifi,LV_ALIGN_CENTER,0,30);
+    lv_label_set_text(imgbtn_wifi_label,"WIFI");
 
 
     //创建设置窗口

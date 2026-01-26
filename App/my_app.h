@@ -3,7 +3,7 @@
 
 
 void my_app_home(void);
-void timer_ch(void);
+
 
 
 

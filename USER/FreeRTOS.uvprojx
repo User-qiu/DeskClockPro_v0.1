@@ -1458,6 +1458,11 @@
               <FileType>1</FileType>
               <FilePath>..\App\img\usb_icon.c</FilePath>
             </File>
+            <File>
+              <FileName>wifi_icon.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\App\img\wifi_icon.c</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>
