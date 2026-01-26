@@ -69,8 +69,8 @@ int main(void)
     uart_init(115200);
 
     //ESP8266初始化
-    ESP8266_Init();
-    ESP8266_Function_Init();
+//    ESP8266_Init();
+//    ESP8266_Function_Init();
 
     //设置LCD背光初始亮度
     LCD_intensity_control(50);
@@ -79,8 +79,8 @@ int main(void)
 
     // printf("delay start!\r\n");
     // delay_ms(10000);
-    RTC_Config();
-    My_Time_Init();
+   RTC_Config();
+//    My_Time_Init();
 
     App_Enter();
     
